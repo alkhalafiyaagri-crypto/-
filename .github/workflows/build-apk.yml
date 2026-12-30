@@ -32,12 +32,18 @@ jobs:
           test -d "$ANDROID_HOME/platforms/android-35"
           test -d "$ANDROID_HOME/build-tools/35.0.0"
           sdkmanager --list_installed
+      - name: Validate packaged app source
+        run: |
+          test -s app/src/main/assets/omar_kubaih_ledger-v2.html
+          grep -q '<html lang="ar" dir="rtl">' app/src/main/assets/omar_kubaih_ledger-v2.html
+          grep -q 'setJavaScriptEnabled(true)' app/src/main/java/com/omarkubaih/ledger/MainActivity.java
       - name: Build APK
-        run: gradle --no-daemon clean assembleDebug
+        run: gradle --no-daemon clean assembleDebug testDebugUnitTest
       - name: Verify APK
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk | head -n 8
+          unzip -t app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: Omar-Kubaih-Ledger-APK
