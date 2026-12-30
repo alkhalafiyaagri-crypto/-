@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عمر كبيح لأجود أنواع القات — دفتر الديون والسداد</title>
+<style>
+  :root {
+    --primary: #2E1A47;
+    --primary-mid: #432666;
+    --primary-dark: #1B0E2B;
+    --gold: #D4AF37;
+    --gold-light: #F1E1A6;
+    --gold-dark: #B08D22;
+    --bg: #FAF7F0;
+    --surface: #FFFFFF;
+    --surface-soft: #F6F1E5;
+    --navy: #1B1F3B;
+    --text: #1B1F3B;
+    --text-muted: #656A80;
+    --border: #E6DFCE;
+    --success: #16794A;
+    --success-bg: #E7F6EE;
+    --warning: #B4690E;
+    --warning-bg: #FFF4E5;
+    --danger: #C62828;
+    --danger-bg: #FDECEC;
+    --info: #1D5FA7;
+    --info-bg: #EBF3FC;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 10px 28px rgba(46, 26, 71, 0.08);
+    --shadow-sm: 0 3px 10px rgba(46, 26, 71, 0.05);
+    --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Tahoma", "Arial", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 278px;
+    background: linear-gradient(175deg, var(--primary) 0%, #231438 55%, var(--navy) 100%);
+    color: #fff;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -6px 0 30px rgba(27, 31, 59, 0.18);
+    transition: transform var(--transition);
+  }
+
+  .brand {
+    padding: 30px 20px 24px;
+    text-align: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    background: radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 70%);
+  }
+
+  .brand-emblem {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--gold);
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.06));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: -1px;
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 0 12px rgba(212, 175, 55, 0.15);
+  }
+
+  .brand-wordmark {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+
+  .brand-sub {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.2px;
+  }
+
+  .nav-menu {
+    padding: 18px 14px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    margin-bottom: 6px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.84);
+    font-family: inherit;
+    font-size: 0.97rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: right;
+    transition: all var(--transition);
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transform: translateX(-2px);
+  }
+
+  .nav-item.active {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.26), rgba(212, 175, 55, 0.08));
+    color: var(--gold-light);
+    border-right: 4px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .nav-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.08rem;
+  }
+
+  .sidebar-footer {
+    padding: 16px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .offline-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(22, 121, 74, 0.25);
+    color: #9CE6BE;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Main Area */
+  .main-content {
+    flex: 1;
+    margin-right: 278px;
+    padding: 26px 34px 48px;
+    min-width: 0;
+  }
+
+  /* Mobile Header */
+  .mobile-header {
+    display: none;
+    background: linear-gradient(90deg, var(--primary), var(--navy));
+    color: #fff;
+    padding: 14px 18px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(27, 31, 59, 0.18);
+  }
+
+  .mobile-brand {
+    font-weight: 800;
+    color: var(--gold);
+    font-size: 1.05rem;
+  }
+
+  .menu-toggle {
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 31, 59, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 110;
+  }
+
+  /* Views */
+  .view-section {
+    display: none;
+    animation: fadeSlide 0.26s ease;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Page Header */
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .page-header h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.2px;
+  }
+
+  .page-header p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .card-title {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: "";
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  /* Stat Cards */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: var(--gold);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(46, 26, 71, 0.11);
+  }
+
+  .stat-card.purple::before { background: linear-gradient(90deg, var(--primary), var(--primary-mid)); }
+  .stat-card.green::before { background: linear-gradient(90deg, var(--success), #28A76B); }
+  .stat-card.red::before { background: linear-gradient(90deg, var(--danger), #E55353); }
+  .stat-card.navy::before { background: linear-gradient(90deg, var(--navy), #3B4378); }
+
+  .stat-label {
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .stat-value {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--navy);
+    word-break: break-word;
+    line-height: 1.3;
+  }
+
+  .stat-card.green .stat-value { color: var(--success); }
+  .stat-card.red .stat-value { color: var(--danger); }
+
+  .stat-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Dashboard Grid */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 3px solid rgba(212, 175, 55, 0.55); outline-offset: 2px; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(46, 26, 71, 0.2);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #E2C15A, var(--gold));
+    color: var(--navy);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  }
+  .btn-gold:hover { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); }
+
+  .btn-success {
+    background: linear-gradient(135deg, #1E925B, var(--success));
+    color: #fff;
+  }
+  .btn-success:hover { filter: brightness(1.06); }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #D93838, var(--danger));
+    color: #fff;
+  }
+  .btn-danger:hover { filter: brightness(1.06); }
+
+  .btn-outline {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+  }
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--surface-soft);
+  }
+
+  .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+
+  .search-input { flex: 1; min-width: 230px; }
+
+  /* Forms */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  label .req { color: var(--danger); margin-right: 2px; }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: #fff;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+  }
+
+  textarea { resize: vertical; min-height: 78px; }
+  .form-hint { font-size: 0.82rem; color: var(--text-muted); }
+
+  /* Tables */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    background: #fff;
+  }
+
+  thead th {
+    background: var(--primary);
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 14px 14px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    vertical-align: middle;
+  }
+
+  tbody tr:nth-child(even) { background: #FDFBF6; }
+  tbody tr:hover { background: #F7F1E2; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .badge-paid { background: var(--success-bg); color: var(--success); }
+  .badge-partial { background: var(--warning-bg); color: var(--warning); }
+  .badge-unpaid { background: var(--info-bg); color: var(--info); }
+  .badge-overdue { background: var(--danger-bg); color: var(--danger); }
+
+  /* Bar Chart */
+  .chart-bars { display: flex; flex-direction: column; gap: 18px; padding: 6px 0; }
+  .bar-row { display: flex; flex-direction: column; gap: 7px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+  .bar-track { width: 100%; height: 20px; background: #EFE9DA; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+  .bar-fill.debts { background: linear-gradient(90deg, var(--primary), #573385); }
+  .bar-fill.payments { background: linear-gradient(90deg, var(--success), #2BAE71); }
+  .bar-fill.remaining { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+  .bar-fill.overdue { background: linear-gradient(90deg, var(--danger), #E75555); }
+
+  /* Recent Activity */
+  .activity-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .activity-info strong { display: block; font-size: 0.93rem; color: var(--navy); }
+  .activity-info span { font-size: 0.8rem; color: var(--text-muted); }
+  .activity-amount { font-weight: 900; font-size: 0.95rem; white-space: nowrap; }
+  .activity-amount.debt { color: var(--primary); }
+  .activity-amount.payment { color: var(--success); }
+
+  /* Toasts */
+  #toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toast {
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    min-width: 240px;
+    max-width: 390px;
+    animation: toastIn 0.24s ease;
+  }
+
+  .toast.success { background: var(--success); }
+  .toast.error { background: var(--danger); }
+  .toast.info { background: var(--primary); border-right: 4px solid var(--gold); }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 31, 59, 0.62);
+    backdrop-filter: blur(2px);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: #fff;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    border-top: 5px solid var(--gold);
+    animation: fadeSlide 0.2s ease;
+  }
+
+  .modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h3 { color: var(--primary); font-size: 1.15rem; font-weight: 800; }
+
+  .modal-close {
+    background: var(--surface-soft);
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.35rem;
+    color: var(--navy);
+    cursor: pointer;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-close:hover { background: var(--border); }
+  .modal-body { padding: 20px 22px; }
+  .modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: var(--bg);
+  }
+
+  .print-only { display: none; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 820px) {
+    .mobile-header { display: flex; }
+    .sidebar { transform: translateX(100%); }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-overlay.open { display: block; }
+    .main-content { margin-right: 0; padding: 18px 14px 40px; }
+    .page-header h2 { font-size: 1.38rem; }
+    .card { padding: 18px; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .sidebar, .mobile-header, .sidebar-overlay, .no-print, #toast-container, .modal-backdrop { display: none !important; }
+    .main-content { margin-right: 0 !important; padding: 0 !important; }
+    .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    .print-only {
+      display: block !important;
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary);
+    }
+    .print-only h2 { color: var(--primary); font-size: 1.5rem; }
+    table { min-width: 100% !important; }
+    thead th {
+      background: #2E1A47 !important;
+      color: #fff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-header no-print">
+  <div class="mobile-brand" id="mobileBrandTitle">عمر كبيح لأجود أنواع القات</div>
+  <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="فتح القائمة">☰</button>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="app-shell">
+  <aside class="sidebar no-print" id="sidebar">
+    <div class="brand">
+      <div class="brand-emblem">ع ك</div>
+      <div class="brand-wordmark" id="sidebarBrandName">عمر كبيح لأجود أنواع القات</div>
+      <div class="brand-sub">دفتر الديون والسداد</div>
+    </div>
+
+    <nav class="nav-menu" aria-label="القائمة الرئيسية">
+      <button type="button" class="nav-item active" data-view="dashboard"><span class="nav-icon">◈</span> لوحة التحكم</button>
+      <button type="button" class="nav-item" data-view="customers"><span class="nav-icon">👥</span> العملاء</button>
+      <button type="button" class="nav-item" data-view="debts"><span class="nav-icon">📒</span> الديون</button>
+      <button type="button" class="nav-item" data-view="payments"><span class="nav-icon">💳</span> السدادات</button>
+      <button type="button" class="nav-item" data-view="reports"><span class="nav-icon">📊</span> التقارير</button>
+      <button type="button" class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span> الإعدادات والنسخ</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="offline-pill">● يعمل دون إنترنت</div>
+      <div>حفظ محلي آمن على جهازك</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <!-- 1. Dashboard -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="page-header">
+        <div>
+          <h2>لوحة التحكم الرئيسية</h2>
+          <p>نظرة شاملة وفورية على الديون والسدادات وحالة التحصيل</p>
+        </div>
+        <div class="btn-group no-print">
+          <button type="button" class="btn btn-gold" onclick="openQuickDebt()">+ إضافة دين</button>
+          <button type="button" class="btn btn-primary" onclick="openQuickPayment()">+ تسجيل سداد</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card purple">
+          <div class="stat-label">إجمالي الديون</div>
+          <div class="stat-value" id="statTotalDebts">0</div>
+          <div class="stat-sub" id="statDebtsCount">0 قيد</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">إجمالي السدادات</div>
+          <div class="stat-value" id="statTotalPayments">0</div>
+          <div class="stat-sub" id="statPaymentsCount">0 عملية</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">المتبقي</div>
+          <div class="stat-value" id="statRemaining">0</div>
+          <div class="stat-sub" id="statCollectionRate">نسبة التحصيل: 0%</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-label">الديون المتأخرة</div>
+          <div class="stat-value" id="statOverdue">0</div>
+          <div class="stat-sub" id="statOverdueCount">0 قيد متأخر</div>
+        </div>
+        <div class="stat-card navy">
+          <div class="stat-label">عدد العملاء</div>
+          <div class="stat-value" id="statCustomersCount">0</div>
+          <div class="stat-sub">عميل مسجل</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">مؤشر الديون والتحصيل</h3></div>
+          <div class="chart-bars">
+            <div class="bar-row">
+              <div class="bar-label"><span>إجمالي الديون</span><span id="chartDebtsText">0</span></div>
+              <div class="bar-track"><div class="bar-fill debts" id="chartDebtsBar" style="width:0%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>إجمالي السدادات</span><span id="chartPaymentsText">0</span></div>
+              <div class="bar-track"><div class="bar-fill payments" id="chartPaymentsBar" style="width:0%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>المتبقي</span><span id="chartRemainingText">0</span></div>
+              <div class="bar-track"><div class="bar-fill remaining" id="chartRemainingBar" style="width:0%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>المتأخر</span><span id="chartOverdueText">0</span></div>
+              <div class="bar-track"><div class="bar-fill overdue" id="chartOverdueBar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">آخر العمليات</h3></div>
+          <ul class="activity-list" id="recentActivityList">
+            <li class="empty-state">لا توجد عمليات مسجلة بعد.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Customers -->
+    <section id="view-customers" class="view-section">
+      <div class="page-header">
+        <div>
+          <h2>العملاء</h2>
+          <p>إضافة وتعديل وحذف وبحث بيانات العملاء وأرصدتهم</p>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="openCustomerModal()">+ عميل جديد</button>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="customerSearch" placeholder="بحث فوري بالاسم أو الهاتف أو العنوان..." oninput="renderCustomers()">
+          <select id="customerSort" onchange="renderCustomers()" style="width:auto;min-width:175px;">
+            <option value="name">فرز: الاسم (أ-ي)</option>
+            <option value="balance_desc">فرز: الأعلى رصيدًا</option>
+            <option value="balance_asc">فرز: الأقل رصيدًا</option>
+            <option value="newest">فرز: الأحدث</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th><th>الهاتف</th><th>العنوان</th><th>إجمالي الديون</th><th>إجمالي السداد</th><th>الرصيد المتبقي</th><th>ملاحظات</th><th class="no-print">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Debts -->
+    <section id="view-debts" class="view-section">
+      <div class="page-header">
+        <div>
+          <h2>الديون</h2>
+          <p>تسجيل ومتابعة الديون مع تحديث الحالة والمتبقي تلقائيًا</p>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="openDebtModal()">+ إضافة دين</button>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="debtSearch" placeholder="بحث باسم العميل أو الوصف..." oninput="renderDebts()">
+          <select id="debtStatusFilter" onchange="renderDebts()" style="width:auto;min-width:155px;">
+            <option value="all">كل الحالات</option>
+            <option value="unpaid">غير مسدد</option>
+            <option value="partial">جزئي</option>
+            <option value="paid">مسدد</option>
+            <option value="overdue">متأخر</option>
+          </select>
+          <select id="debtSort" onchange="renderDebts()" style="width:auto;min-width:165px;">
+            <option value="date_desc">الأحدث أولًا</option>
+            <option value="date_asc">الأقدم أولًا</option>
+            <option value="amount_desc">الأعلى مبلغًا</option>
+            <option value="due_asc">الأقرب استحقاقًا</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th><th>العميل</th><th>الوصف</th><th>المبلغ</th><th>المسدد</th><th>المتبقي</th><th>الاستحقاق</th><th>الحالة</th><th class="no-print">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="debtsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Payments -->
+    <section id="view-payments" class="view-section">
+      <div class="page-header">
+        <div>
+          <h2>السدادات</h2>
+          <p>تسجيل الدفعات وربطها بالديون وتحديث الأرصدة فورًا</p>
+        </div>
+        <button type="button" class="btn btn-success" onclick="openPaymentModal()">+ تسجيل سداد</button>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="paymentSearch" placeholder="بحث باسم العميل أو الملاحظة أو طريقة الدفع..." oninput="renderPayments()">
+          <select id="paymentMethodFilter" onchange="renderPayments()" style="width:auto;min-width:170px;">
+            <option value="all">كل طرق الدفع</option>
+            <option value="نقدًا">نقدًا</option>
+            <option value="تحويل بنكي">تحويل بنكي</option>
+            <option value="حوالة صرافة">حوالة صرافة</option>
+            <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th><th>العميل</th><th>الدين المرتبط</th><th>المبلغ المسدد</th><th>طريقة الدفع</th><th>ملاحظة</th><th class="no-print">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Reports -->
+    <section id="view-reports" class="view-section">
+      <div class="page-header no-print">
+        <div>
+          <h2>التقارير</h2>
+          <p>كشف حساب عميل، تقارير يومية وشهرية، طباعة وتصدير CSV</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨 طباعة التقرير</button>
+          <button type="button" class="btn btn-gold" onclick="exportCSV()">📥 تصدير CSV</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="reportType">نوع التقرير</label>
+            <select id="reportType" onchange="toggleReportFilters(); generateReport();">
+              <option value="summary">إجماليات الديون والسدادات</option>
+              <option value="customer">كشف حساب عميل</option>
+              <option value="daily">تقرير يومي</option>
+              <option value="monthly">تقرير شهري</option>
+            </select>
+          </div>
+          <div class="form-group" id="reportCustomerWrap" style="display:none;">
+            <label for="reportCustomer">العميل</label>
+            <select id="reportCustomer" onchange="generateReport()"></select>
+          </div>
+          <div class="form-group" id="reportDateWrap" style="display:none;">
+            <label for="reportDate">التاريخ</label>
+            <input type="date" id="reportDate" onchange="generateReport()">
+          </div>
+          <div class="form-group" id="reportMonthWrap" style="display:none;">
+            <label for="reportMonth">الشهر</label>
+            <input type="month" id="reportMonth" onchange="generateReport()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="print-only">
+          <h2 id="printBusinessName">عمر كبيح لأجود أنواع القات</h2>
+          <p id="printReportTitle">تقرير الديون والسدادات</p>
+          <small id="printDate"></small>
+        </div>
+        <div id="reportContent"></div>
+      </div>
+    </section>
+
+    <!-- 6. Settings -->
+    <section id="view-settings" class="view-section">
+      <div class="page-header">
+        <div>
+          <h2>الإعدادات والنسخ الاحتياطي</h2>
+          <p>تخصيص اسم النشاط والعملة وإدارة النسخ الاحتياطي</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">إعدادات النشاط</h3></div>
+        <form id="settingsForm" onsubmit="saveSettings(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="settingBusinessName">اسم النشاط <span class="req">*</span></label>
+              <input type="text" id="settingBusinessName" required>
+            </div>
+            <div class="form-group">
+              <label for="settingCurrency">العملة <span class="req">*</span></label>
+              <input type="text" id="settingCurrency" required placeholder="مثال: ر.ي أو ريال">
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <button type="submit" class="btn btn-gold">💾 حفظ الإعدادات</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">النسخ الاحتياطي والاستعادة</h3></div>
+        <p class="form-hint" style="margin-bottom:16px;">
+          البيانات محفوظة محليًا داخل المتصفح (localStorage). يمكنك تحميل نسخة JSON احتياطية أو استعادتها في أي وقت.
+        </p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" onclick="exportJSON()">⬇️ نسخ احتياطي (JSON)</button>
+          <label class="btn btn-outline" style="cursor:pointer;margin:0;">
+            ⬆️ استعادة نسخة (JSON)
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" onchange="importJSON(event)">
+          </label>
+          <button type="button" class="btn btn-success" onclick="loadSampleData()">✨ بيانات تجريبية</button>
+          <button type="button" class="btn btn-danger" onclick="clearAllData()">🗑 مسح البيانات</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Customer Modal -->
+<div class="modal-backdrop" id="customerModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="customerModalTitle">إضافة عميل جديد</h3>
+      <button type="button" class="modal-close" onclick="closeModal('customerModal')" aria-label="إغلاق">&times;</button>
+    </div>
+    <form id="customerForm" onsubmit="saveCustomer(event)">
+      <div class="modal-body">
+        <input type="hidden" id="customerId">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="customerName">الاسم <span class="req">*</span></label>
+            <input type="text" id="customerName" required placeholder="اسم العميل الكامل">
+          </div>
+          <div class="form-group">
+            <label for="customerPhone">الهاتف</label>
+            <input type="tel" id="customerPhone" placeholder="مثال: 777000000">
+          </div>
+          <div class="form-group">
+            <label for="customerAddress">العنوان</label>
+            <input type="text" id="customerAddress" placeholder="المنطقة / الشارع">
+          </div>
+          <div class="form-group full">
+            <label for="customerNotes">ملاحظات</label>
+            <textarea id="customerNotes" placeholder="ملاحظات إضافية..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('customerModal')">إلغاء</button>
+        <button type="submit" class="btn btn-gold">حفظ العميل</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Debt Modal -->
+<div class="modal-backdrop" id="debtModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="debtModalTitle">إضافة دين جديد</h3>
+      <button type="button" class="modal-close" onclick="closeModal('debtModal')" aria-label="إغلاق">&times;</button>
+    </div>
+    <form id="debtForm" onsubmit="saveDebt(event)">
+      <div class="modal-body">
+        <input type="hidden" id="debtId">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="debtCustomer">العميل <span class="req">*</span></label>
+            <select id="debtCustomer" required></select>
+          </div>
+          <div class="form-group">
+            <label for="debtDate">التاريخ <span class="req">*</span></label>
+            <input type="date" id="debtDate" required>
+          </div>
+          <div class="form-group">
+            <label for="debtDueDate">تاريخ الاستحقاق</label>
+            <input type="date" id="debtDueDate">
+          </div>
+          <div class="form-group full">
+            <label for="debtAmount">المبلغ <span class="req">*</span></label>
+            <input type="number" id="debtAmount" step="any" min="0.01" required placeholder="0.00">
+          </div>
+          <div class="form-group full">
+            <label for="debtDescription">الوصف <span class="req">*</span></label>
+            <textarea id="debtDescription" required placeholder="مثال: ربطتين قات أرحبي / حزمة صوطي..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('debtModal')">إلغاء</button>
+        <button type="submit" class="btn btn-gold">حفظ الدين</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-backdrop" id="paymentModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="paymentModalTitle">تسجيل سداد جديد</h3>
+      <button type="button" class="modal-close" onclick="closeModal('paymentModal')" aria-label="إغلاق">&times;</button>
+    </div>
+    <form id="paymentForm" onsubmit="savePayment(event)">
+      <div class="modal-body">
+        <input type="hidden" id="paymentId">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="paymentCustomer">العميل <span class="req">*</span></label>
+            <select id="paymentCustomer" required onchange="populatePaymentDebts()"></select>
+          </div>
+          <div class="form-group full">
+            <label for="paymentDebt">الدين المرتبط <span class="req">*</span></label>
+            <select id="paymentDebt" required onchange="updatePaymentRemainingHint()"></select>
+            <span class="form-hint" id="paymentRemainingHint">اختر الدين لعرض المتبقي</span>
+          </div>
+          <div class="form-group">
+            <label for="paymentDate">التاريخ <span class="req">*</span></label>
+            <input type="date" id="paymentDate" required>
+          </div>
+          <div class="form-group">
+            <label for="paymentMethod">طريقة الدفع <span class="req">*</span></label>
+            <select id="paymentMethod" required>
+              <option value="نقدًا">نقدًا</option>
+              <option value="تحويل بنكي">تحويل بنكي</option>
+              <option value="حوالة صرافة">حوالة صرافة</option>
+              <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="paymentAmount">المبلغ <span class="req">*</span></label>
+            <input type="number" id="paymentAmount" step="any" min="0.01" required placeholder="0.00">
+          </div>
+          <div class="form-group full">
+            <label for="paymentNote">ملاحظة</label>
+            <textarea id="paymentNote" placeholder="تفاصيل إضافية (اختياري)..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('paymentModal')">إلغاء</button>
+        <button type="submit" class="btn btn-success">حفظ السداد</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'omar_kubaih_ledger_v2';
+  const defaultState = {
+    settings: { businessName: 'عمر كبيح لأجود أنواع القات', currency: 'ر.ي' },
+    customers: [],
+    debts: [],
+    payments: []
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return {
+        settings: { ...defaultState.settings, ...(parsed.settings || {}) },
+        customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+        debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+        payments: Array.isArray(parsed.payments) ? parsed.payments : []
+      };
+    } catch (e) {
+      return structuredClone(defaultState);
+    }
+  }
+
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function currentMonthStr() { return todayStr().slice(0, 7); }
+
+  function formatMoney(num) {
+    const val = Number(num) || 0;
+    const formatted = val.toLocaleString('en-US', {
+      minimumFractionDigits: val % 1 === 0 ? 0 : 2,
+      maximumFractionDigits: 2
+    });
+    return `${formatted} ${state.settings.currency}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg, type = 'success') {
+    const container = document.getElementById('toast-container');
+    const el = document.createElement('div');
+    el.className = `toast ${type}`;
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s ease';
+      setTimeout(() => el.remove(), 260);
+    }, 3200);
+  }
+
+  function getCustomerById(id) { return state.customers.find(c => c.id === id); }
+  function getDebtById(id) { return state.debts.find(d => d.id === id); }
+
+  function getDebtPaidAmount(debtId, excludePaymentId = null) {
+    return state.payments
+      .filter(p => p.debtId === debtId && p.id !== excludePaymentId)
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  }
+
+  function getDebtRemaining(debt, excludePaymentId = null) {
+    return Math.max(0, Number(debt.amount || 0) - getDebtPaidAmount(debt.id, excludePaymentId));
+  }
+
+  function getDebtStatus(debt) {
+    const paid = getDebtPaidAmount(debt.id);
+    const remaining = Math.max(0, Number(debt.amount || 0) - paid);
+    if (remaining <= 0.0001) return 'paid';
+    if (debt.dueDate && debt.dueDate < todayStr()) return 'overdue';
+    if (paid > 0) return 'partial';
+    return 'unpaid';
+  }
+
+  function statusLabel(status) {
+    switch (status) {
+      case 'paid': return { text: 'مسدد', cls: 'badge-paid' };
+      case 'partial': return { text: 'جزئي', cls: 'badge-partial' };
+      case 'overdue': return { text: 'متأخر', cls: 'badge-overdue' };
+      default: return { text: 'غير مسدد', cls: 'badge-unpaid' };
+    }
+  }
+
+  function getCustomerTotals(customerId) {
+    const totalDebts = state.debts.filter(d => d.customerId === customerId).reduce((s, d) => s + Number(d.amount || 0), 0);
+    const totalPayments = state.payments.filter(p => p.customerId === customerId).reduce((s, p) => s + Number(p.amount || 0), 0);
+    return { totalDebts, totalPayments, balance: Math.max(0, totalDebts - totalPayments) };
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById(`view-${viewName}`)?.classList.add('active');
+    document.querySelector(`.nav-item[data-view="${viewName}"]`)?.classList.add('active');
+    closeSidebar();
+    renderAll();
+  }
+
+  document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  document.getElementById('menuToggleBtn').addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  function closeSidebar() { sidebar.classList.remove('open'); overlay.classList.remove('open'); }
+  overlay.addEventListener('click', closeSidebar);
+
+  window.closeModal = function(id) { document.getElementById(id).classList.remove('open'); };
+  document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
+
+  function applySettingsToUI() {
+    const name = state.settings.businessName || defaultState.settings.businessName;
+    document.getElementById('sidebarBrandName').textContent = name;
+    document.getElementById('mobileBrandTitle').textContent = name;
+    document.getElementById('printBusinessName').textContent = name;
+    document.getElementById('settingBusinessName').value = name;
+    document.getElementById('settingCurrency').value = state.settings.currency || 'ر.ي';
+    document.title = `${name} — دفتر الديون والسداد`;
+  }
+
+  function renderDashboard() {
+    const totalDebts = state.debts.reduce((s, d) => s + Number(d.amount || 0), 0);
+    const totalPayments = state.payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+    const remaining = Math.max(0, totalDebts - totalPayments);
+    let overdueTotal = 0, overdueCount = 0;
+    state.debts.forEach(d => { if (getDebtStatus(d) === 'overdue') { overdueTotal += getDebtRemaining(d); overdueCount++; } });
+    const rate = totalDebts > 0 ? Math.round((totalPayments / totalDebts) * 100) : 0;
+
+    document.getElementById('statTotalDebts').textContent = formatMoney(totalDebts);
+    document.getElementById('statDebtsCount').textContent = `${state.debts.length} قيد دين`;
+    document.getElementById('statTotalPayments').textContent = formatMoney(totalPayments);
+    document.getElementById('statPaymentsCount').textContent = `${state.payments.length} عملية سداد`;
+    document.getElementById('statRemaining').textContent = formatMoney(remaining);
+    document.getElementById('statCollectionRate').textContent = `نسبة التحصيل: ${rate}%`;
+    document.getElementById('statOverdue').textContent = formatMoney(overdueTotal);
+    document.getElementById('statOverdueCount').textContent = `${overdueCount} قيد متأخر`;
+    document.getElementById('statCustomersCount').textContent = state.customers.length;
+
+    const maxVal = Math.max(totalDebts, totalPayments, remaining, overdueTotal, 1);
+    document.getElementById('chartDebtsText').textContent = formatMoney(totalDebts);
+    document.getElementById('chartPaymentsText').textContent = formatMoney(totalPayments);
+    document.getElementById('chartRemainingText').textContent = formatMoney(remaining);
+    document.getElementById('chartOverdueText').textContent = formatMoney(overdueTotal);
+    document.getElementById('chartDebtsBar').style.width = `${(totalDebts / maxVal) * 100}%`;
+    document.getElementById('chartPaymentsBar').style.width = `${(totalPayments / maxVal) * 100}%`;
+    document.getElementById('chartRemainingBar').style.width = `${(remaining / maxVal) * 100}%`;
+    document.getElementById('chartOverdueBar').style.width = `${(overdueTotal / maxVal) * 100}%`;
+
+    const combined = [
+      ...state.debts.map(d => ({ type: 'debt', date: d.date, createdAt: d.createdAt || d.date, customer: getCustomerById(d.customerId)?.name || 'عميل محذوف', desc: d.description || 'دين', amount: d.amount })),
+      ...state.payments.map(p => ({ type: 'payment', date: p.date, createdAt: p.createdAt || p.date, customer: getCustomerById(p.customerId)?.name || 'عميل محذوف', desc: `سداد (${p.method})`, amount: p.amount }))
+    ].sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt)).slice(0, 6);
+
+    const list = document.getElementById('recentActivityList');
+    if (combined.length === 0) { list.innerHTML = '<li class="empty-state">لا توجد عمليات مسجلة بعد.</li>'; return; }
+    list.innerHTML = combined.map(item => `
+      <li class="activity-item">
+        <div class="activity-info"><strong>${escapeHtml(item.customer)} — ${item.type === 'debt' ? 'دين جديد' : 'سداد'}</strong><span>${escapeHtml(item.date)} • ${escapeHtml(item.desc)}</span></div>
+        <div class="activity-amount ${item.type}">${item.type === 'debt' ? '+' : '-'}${escapeHtml(formatMoney(item.amount))}</div>
+      </li>
+    `).join('');
+  }
+
+  window.openCustomerModal = function(id = null) {
+    document.getElementById('customerForm').reset();
+    document.getElementById('customerId').value = '';
+    document.getElementById('customerModalTitle').textContent = id ? 'تعديل بيانات العميل' : 'إضافة عميل جديد';
+    if (id) {
+      const c = getCustomerById(id);
+      if (!c) return;
+      document.getElementById('customerId').value = c.id;
+      document.getElementById('customerName').value = c.name;
+      document.getElementById('customerPhone').value = c.phone || '';
+      document.getElementById('customerAddress').value = c.address || '';
+      document.getElementById('customerNotes').value = c.notes || '';
+    }
+    document.getElementById('customerModal').classList.add('open');
+    setTimeout(() => document.getElementById('customerName').focus(), 50);
+  };
+
+  window.saveCustomer = function(e) {
+    e.preventDefault();
+    const id = document.getElementById('customerId').value;
+    const name = document.getElementById('customerName').value.trim();
+    const phone = document.getElementById('customerPhone').value.trim();
+    const address = document.getElementById('customerAddress').value.trim();
+    const notes = document.getElementById('customerNotes').value.trim();
+    if (!name) { showToast('يرجى إدخال اسم العميل.', 'error'); return; }
+    if (id) {
+      const idx = state.customers.findIndex(c => c.id === id);
+      if (idx > -1) state.customers[idx] = { ...state.customers[idx], name, phone, address, notes };
+      showToast('تم تحديث بيانات العميل بنجاح.');
+    } else {
+      state.customers.push({ id: uid(), name, phone, address, notes, createdAt: new Date().toISOString() });
+      showToast('تمت إضافة العميل بنجاح.');
+    }
+    saveState(); closeModal('customerModal'); renderAll();
+  };
+
+  window.deleteCustomer = function(id) {
+    const c = getCustomerById(id);
+    if (!c) return;
+    const totals = getCustomerTotals(id);
+    const msg = totals.balance > 0
+      ? `تنبيه: العميل "${c.name}" عليه رصيد غير مسدد بقيمة (${formatMoney(totals.balance)}).\nهل أنت متأكد من حذفه مع جميع ديونه وسداداته؟`
+      : `هل تريد حذف العميل "${c.name}"؟`;
+    if (!confirm(msg)) return;
+    state.customers = state.customers.filter(x => x.id !== id);
+    state.debts = state.debts.filter(d => d.customerId !== id);
+    state.payments = state.payments.filter(p => p.customerId !== id);
+    saveState(); renderAll(); showToast('تم حذف العميل بنجاح.', 'info');
+  };
+
+  window.renderCustomers = function() {
+    const q = (document.getElementById('customerSearch').value || '').trim().toLowerCase();
+    const sort = document.getElementById('customerSort').value;
+    let list = state.customers.map(c => ({ ...c, totals: getCustomerTotals(c.id) }));
+    if (q) list = list.filter(c => c.name.toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q) || (c.address || '').toLowerCase().includes(q) || (c.notes || '').toLowerCase().includes(q));
+    if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    else if (sort === 'balance_desc') list.sort((a, b) => b.totals.balance - a.totals.balance);
+    else if (sort === 'balance_asc') list.sort((a, b) => a.totals.balance - b.totals.balance);
+    else if (sort === 'newest') list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    const tbody = document.getElementById('customersTableBody');
+    if (list.length === 0) { tbody.innerHTML = '<tr><td colspan="8" class="empty-state">لا يوجد عملاء مطابقون.</td></tr>'; return; }
+    tbody.innerHTML = list.map(c => `
+      <tr>
+        <td><strong>${escapeHtml(c.name)}</strong></td>
+        <td>${escapeHtml(c.phone || '—')}</td>
+        <td>${escapeHtml(c.address || '—')}</td>
+        <td>${escapeHtml(formatMoney(c.totals.totalDebts))}</td>
+        <td style="color:var(--success);font-weight:700;">${escapeHtml(formatMoney(c.totals.totalPayments))}</td>
+        <td style="color:${c.totals.balance > 0 ? 'var(--danger)' : 'var(--success)'};font-weight:800;">${escapeHtml(formatMoney(c.totals.balance))}</td>
+        <td>${escapeHtml(c.notes || '—')}</td>
+        <td class="no-print"><div class="btn-group">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openCustomerModal('${c.id}')">تعديل</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomer('${c.id}')">حذف</button>
+        </div></td>
+      </tr>
+    `).join('');
+  };
+
+  function populateCustomerSelect(selectId, selectedId = '') {
+    const sel = document.getElementById(selectId);
+    if (state.customers.length === 0) { sel.innerHTML = '<option value="">— أضف عميلًا أولًا —</option>'; return; }
+    sel.innerHTML = '<option value="">-- اختر العميل --</option>' + state.customers.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'))
+      .map(c => `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+  }
+
+  window.openQuickDebt = function() {
+    if (state.customers.length === 0) { showToast('يرجى إضافة عميل أولًا قبل تسجيل دين.', 'info'); switchView('customers'); openCustomerModal(); return; }
+    openDebtModal();
+  };
+
+  window.openDebtModal = function(id = null) {
+    if (state.customers.length === 0) { showToast('يرجى إضافة عميل أولًا.', 'error'); return; }
+    document.getElementById('debtForm').reset();
+    document.getElementById('debtId').value = '';
+    document.getElementById('debtDate').value = todayStr();
+    document.getElementById('debtModalTitle').textContent = id ? 'تعديل الدين' : 'إضافة دين جديد';
+    populateCustomerSelect('debtCustomer');
+    if (id) {
+      const d = getDebtById(id);
+      if (!d) return;
+      document.getElementById('debtId').value = d.id;
+      document.getElementById('debtCustomer').value = d.customerId;
+      document.getElementById('debtDate').value = d.date;
+      document.getElementById('debtDueDate').value = d.dueDate || '';
+      document.getElementById('debtAmount').value = d.amount;
+      document.getElementById('debtDescription').value = d.description;
+    }
+    document.getElementById('debtModal').classList.add('open');
+  };
+
+  window.saveDebt = function(e) {
+    e.preventDefault();
+    const id = document.getElementById('debtId').value;
+    const customerId = document.getElementById('debtCustomer').value;
+    const date = document.getElementById('debtDate').value;
+    const dueDate = document.getElementById('debtDueDate').value;
+    const amount = Number(document.getElementById('debtAmount').value);
+    const description = document.getElementById('debtDescription').value.trim();
+    if (!customerId || !date || !description) { showToast('يرجى تعبئة جميع الحقول المطلوبة.', 'error'); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { showToast('يجب أن يكون مبلغ الدين أكبر من صفر.', 'error'); return; }
+    if (id) {
+      const paid = getDebtPaidAmount(id);
+      if (amount < paid) { showToast(`لا يمكن تقليل مبلغ الدين لأقل من المسدد (${formatMoney(paid)}).`, 'error'); return; }
+      const idx = state.debts.findIndex(d => d.id === id);
+      if (idx > -1) state.debts[idx] = { ...state.debts[idx], customerId, date, dueDate, amount, description };
+      showToast('تم تعديل الدين بنجاح.');
+    } else {
+      state.debts.push({ id: uid(), customerId, date, dueDate, amount, description, createdAt: new Date().toISOString() });
+      showToast('تمت إضافة الدين بنجاح.');
+    }
+    saveState(); closeModal('debtModal'); renderAll();
+  };
+
+  window.deleteDebt = function(id) {
+    const d = getDebtById(id);
+    if (!d) return;
+    const relatedPayments = state.payments.filter(p => p.debtId === id);
+    const msg = relatedPayments.length > 0 ? `سيتم حذف هذا الدين مع (${relatedPayments.length}) سداد مرتبط به. هل أنت متأكد؟` : 'هل أنت متأكد من حذف هذا الدين؟';
+    if (!confirm(msg)) return;
+    state.debts = state.debts.filter(x => x.id !== id);
+    state.payments = state.payments.filter(p => p.debtId !== id);
+    saveState(); renderAll(); showToast('تم حذف الدين بنجاح.', 'info');
+  };
+
+  window.renderDebts = function() {
+    const q = (document.getElementById('debtSearch').value || '').trim().toLowerCase();
+    const statusFilter = document.getElementById('debtStatusFilter').value;
+    const sort = document.getElementById('debtSort').value;
+    let list = state.debts.map(d => {
+      const customer = getCustomerById(d.customerId);
+      const paid = getDebtPaidAmount(d.id);
+      return { ...d, customerName: customer ? customer.name : 'عميل محذوف', paid, remaining: Math.max(0, Number(d.amount) - paid), status: getDebtStatus(d) };
+    });
+    if (q) list = list.filter(d => d.customerName.toLowerCase().includes(q) || (d.description || '').toLowerCase().includes(q));
+    if (statusFilter !== 'all') list = list.filter(d => d.status === statusFilter);
+    if (sort === 'date_desc') list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    else if (sort === 'date_asc') list.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    else if (sort === 'amount_desc') list.sort((a, b) => b.amount - a.amount);
+    else if (sort === 'due_asc') list.sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
+    const tbody = document.getElementById('debtsTableBody');
+    if (list.length === 0) { tbody.innerHTML = '<tr><td colspan="9" class="empty-state">لا توجد ديون مطابقة.</td></tr>'; return; }
+    tbody.innerHTML = list.map(d => {
+      const badge = statusLabel(d.status);
+      return `
+        <tr>
+          <td>${escapeHtml(d.date)}</td>
+          <td><strong>${escapeHtml(d.customerName)}</strong></td>
+          <td>${escapeHtml(d.description)}</td>
+          <td>${escapeHtml(formatMoney(d.amount))}</td>
+          <td style="color:var(--success);font-weight:700;">${escapeHtml(formatMoney(d.paid))}</td>
+          <td style="color:${d.remaining > 0 ? 'var(--danger)' : 'var(--success)'};font-weight:800;">${escapeHtml(formatMoney(d.remaining))}</td>
+          <td>${escapeHtml(d.dueDate || '—')}</td>
+          <td><span class="badge ${badge.cls}">${badge.text}</span></td>
+          <td class="no-print"><div class="btn-group">
+            ${d.remaining > 0 ? `<button type="button" class="btn btn-success btn-sm" onclick="openPaymentForDebt('${d.id}')">سداد</button>` : ''}
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDebtModal('${d.id}')">تعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteDebt('${d.id}')">حذف</button>
+          </div></td>
+        </tr>
+      `;
+    }).join('');
+  };
+
+  window.openQuickPayment = function() {
+    if (state.debts.length === 0) { showToast('لا توجد ديون مسجلة لتسديدها بعد.', 'info'); return; }
+    openPaymentModal();
+  };
+  window.openPaymentForDebt = function(debtId) { const d = getDebtById(debtId); if (d) openPaymentModal(null, d.customerId, d.id); };
+
+  window.openPaymentModal = function(id = null, presetCustomerId = '', presetDebtId = '') {
+    if (state.customers.length === 0 || state.debts.length === 0) { showToast('يجب أن يكون هناك عملاء وديون مسجلة أولًا.', 'error'); return; }
+    document.getElementById('paymentForm').reset();
+    document.getElementById('paymentId').value = '';
+    document.getElementById('paymentDate').value = todayStr();
+    document.getElementById('paymentModalTitle').textContent = id ? 'تعديل السداد' : 'تسجيل سداد جديد';
+    let selCustomer = presetCustomerId, selDebt = presetDebtId;
+    if (id) {
+      const p = state.payments.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('paymentId').value = p.id;
+      selCustomer = p.customerId; selDebt = p.debtId;
+      document.getElementById('paymentDate').value = p.date;
+      document.getElementById('paymentAmount').value = p.amount;
+      document.getElementById('paymentMethod').value = p.method;
+      document.getElementById('paymentNote').value = p.note || '';
+    }
+    populateCustomerSelect('paymentCustomer', selCustomer);
+    populatePaymentDebts(selDebt);
+    document.getElementById('paymentModal').classList.add('open');
+  };
+
+  window.populatePaymentDebts = function(selectedDebtId = '') {
+    const customerId = document.getElementById('paymentCustomer').value;
+    const editingPaymentId = document.getElementById('paymentId').value || null;
+    const debtSelect = document.getElementById('paymentDebt');
+    if (!customerId) { debtSelect.innerHTML = '<option value="">-- اختر العميل أولًا --</option>'; document.getElementById('paymentRemainingHint').textContent = 'اختر الدين لعرض المتبقي'; return; }
+    const availableDebts = state.debts.filter(d => d.customerId === customerId && (getDebtRemaining(d, editingPaymentId) > 0 || d.id === selectedDebtId));
+    if (availableDebts.length === 0) { debtSelect.innerHTML = '<option value="">لا توجد ديون متبقية لهذا العميل</option>'; document.getElementById('paymentRemainingHint').textContent = 'جميع ديون هذا العميل مسددة.'; return; }
+    debtSelect.innerHTML = availableDebts.map(d => `<option value="${d.id}" ${d.id === selectedDebtId ? 'selected' : ''}>${escapeHtml(d.date)} — ${escapeHtml(d.description)} (المتبقي: ${escapeHtml(formatMoney(getDebtRemaining(d, editingPaymentId)))})</option>`).join('');
+    updatePaymentRemainingHint();
+  };
+
+  window.updatePaymentRemainingHint = function() {
+    const debtId = document.getElementById('paymentDebt').value;
+    const editingPaymentId = document.getElementById('paymentId').value || null;
+    const hint = document.getElementById('paymentRemainingHint');
+    const d = debtId ? getDebtById(debtId) : null;
+    hint.textContent = d ? `المبلغ المتبقي لهذا الدين: ${formatMoney(getDebtRemaining(d, editingPaymentId))}` : 'اختر الدين لعرض المتبقي';
+  };
+
+  window.savePayment = function(e) {
+    e.preventDefault();
+    const id = document.getElementById('paymentId').value || null;
+    const customerId = document.getElementById('paymentCustomer').value;
+    const debtId = document.getElementById('paymentDebt').value;
+    const date = document.getElementById('paymentDate').value;
+    const method = document.getElementById('paymentMethod').value;
+    const amount = Number(document.getElementById('paymentAmount').value);
+    const note = document.getElementById('paymentNote').value.trim();
+    if (!customerId || !debtId || !date || !method) { showToast('يرجى تعبئة جميع الحقول المطلوبة.', 'error'); return; }
+    if (!Number.isFinite(amount) || amount <= 0) { showToast('يجب أن يكون مبلغ السداد أكبر من صفر.', 'error'); return; }
+    const debt = getDebtById(debtId);
+    if (!debt) { showToast('الدين المرتبط غير موجود.', 'error'); return; }
+    const remaining = getDebtRemaining(debt, id);
+    if (amount > remaining + 0.0001) { showToast(`المبلغ أكبر من المتبقي! الحد الأقصى المسموح به: ${formatMoney(remaining)}`, 'error'); return; }
+    if (id) {
+      const idx = state.payments.findIndex(p => p.id === id);
+      if (idx > -1) state.payments[idx] = { ...state.payments[idx], customerId, debtId, date, method, amount, note };
+      showToast('تم تعديل السداد بنجاح.');
+    } else {
+      state.payments.push({ id: uid(), customerId, debtId, date, method, amount, note, createdAt: new Date().toISOString() });
+      showToast('تم تسجيل السداد وتحديث الرصيد بنجاح.');
+    }
+    saveState(); closeModal('paymentModal'); renderAll();
+  };
+
+  window.deletePayment = function(id) {
+    if (!confirm('هل أنت متأكد من حذف عملية السداد؟')) return;
+    state.payments = state.payments.filter(p => p.id !== id);
+    saveState(); renderAll(); showToast('تم حذف السداد وتحديث الرصيد.', 'info');
+  };
+
+  window.renderPayments = function() {
+    const q = (document.getElementById('paymentSearch').value || '').trim().toLowerCase();
+    const methodFilter = document.getElementById('paymentMethodFilter').value;
+    let list = state.payments.map(p => {
+      const customer = getCustomerById(p.customerId);
+      const debt = getDebtById(p.debtId);
+      return { ...p, customerName: customer ? customer.name : 'عميل محذوف', debtDesc: debt ? `${debt.description} (${debt.date})` : 'دين محذوف' };
+    });
+    if (q) list = list.filter(p => p.customerName.toLowerCase().includes(q) || p.debtDesc.toLowerCase().includes(q) || (p.note || '').toLowerCase().includes(q) || (p.method || '').toLowerCase().includes(q));
+    if (methodFilter !== 'all') list = list.filter(p => p.method === methodFilter);
+    list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const tbody = document.getElementById('paymentsTableBody');
+    if (list.length === 0) { tbody.innerHTML = '<tr><td colspan="7" class="empty-state">لا توجد سدادات مطابقة.</td></tr>'; return; }
+    tbody.innerHTML = list.map(p => `
+      <tr>
+        <td>${escapeHtml(p.date)}</td>
+        <td><strong>${escapeHtml(p.customerName)}</strong></td>
+        <td>${escapeHtml(p.debtDesc)}</td>
+        <td style="color:var(--success);font-weight:800;">${escapeHtml(formatMoney(p.amount))}</td>
+        <td>${escapeHtml(p.method)}</td>
+        <td>${escapeHtml(p.note || '—')}</td>
+        <td class="no-print"><div class="btn-group">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openPaymentModal('${p.id}')">تعديل</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deletePayment('${p.id}')">حذف</button>
+        </div></td>
+      </tr>
+    `).join('');
+  };
+
+  window.toggleReportFilters = function() {
+    const type = document.getElementById('reportType').value;
+    document.getElementById('reportCustomerWrap').style.display = type === 'customer' ? 'flex' : 'none';
+    document.getElementById('reportDateWrap').style.display = type === 'daily' ? 'flex' : 'none';
+    document.getElementById('reportMonthWrap').style.display = type === 'monthly' ? 'flex' : 'none';
+    if (type === 'customer') populateCustomerSelect('reportCustomer', document.getElementById('reportCustomer').value);
+    if (type === 'daily' && !document.getElementById('reportDate').value) document.getElementById('reportDate').value = todayStr();
+    if (type === 'monthly' && !document.getElementById('reportMonth').value) document.getElementById('reportMonth').value = currentMonthStr();
+  };
+
+  window.generateReport = function() {
+    const type = document.getElementById('reportType').value;
+    const content = document.getElementById('reportContent');
+    document.getElementById('printDate').textContent = `تاريخ الطباعة: ${todayStr()}`;
+    let debts = [...state.debts], payments = [...state.payments], title = 'تقرير إجماليات الديون والسدادات';
+    if (type === 'customer') {
+      const cid = document.getElementById('reportCustomer').value;
+      const c = getCustomerById(cid);
+      if (!c) { content.innerHTML = '<div class="empty-state">اختر عميلًا لعرض كشف الحساب.</div>'; return; }
+      title = `كشف حساب العميل: ${c.name}`;
+      debts = debts.filter(d => d.customerId === cid); payments = payments.filter(p => p.customerId === cid);
+    } else if (type === 'daily') {
+      const day = document.getElementById('reportDate').value || todayStr();
+      title = `التقرير اليومي بتاريخ: ${day}`;
+      debts = debts.filter(d => d.date === day); payments = payments.filter(p => p.date === day);
+    } else if (type === 'monthly') {
+      const month = document.getElementById('reportMonth').value || currentMonthStr();
+      title = `التقرير الشهري لشهر: ${month}`;
+      debts = debts.filter(d => (d.date || '').startsWith(month)); payments = payments.filter(p => (p.date || '').startsWith(month));
+    }
+    document.getElementById('printReportTitle').textContent = title;
+    const totalD = debts.reduce((s, d) => s + Number(d.amount || 0), 0);
+    const totalP = payments.reduce((s, p) => s + Number(p.amount || 0), 0);
+    const rows = [
+      ...debts.map(d => ({ date: d.date, type: 'دين', customer: getCustomerById(d.customerId)?.name || 'عميل محذوف', desc: d.description, debt: Number(d.amount || 0), payment: 0 })),
+      ...payments.map(p => ({ date: p.date, type: 'سداد', customer: getCustomerById(p.customerId)?.name || 'عميل محذوف', desc: `${p.method}${p.note ? ' — ' + p.note : ''}`, debt: 0, payment: Number(p.amount || 0) }))
+    ].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+    content.innerHTML = `
+      <h3 class="card-title" style="margin-bottom:14px;">${escapeHtml(title)}</h3>
+      <div class="stats-grid" style="margin-bottom:18px;">
+        <div class="stat-card purple"><div class="stat-label">إجمالي الديون</div><div class="stat-value">${escapeHtml(formatMoney(totalD))}</div></div>
+        <div class="stat-card green"><div class="stat-label">إجمالي السدادات</div><div class="stat-value">${escapeHtml(formatMoney(totalP))}</div></div>
+        <div class="stat-card"><div class="stat-label">الصافي / المتبقي</div><div class="stat-value">${escapeHtml(formatMoney(totalD - totalP))}</div></div>
+      </div>
+      <div class="table-responsive"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>العميل</th><th>البيان</th><th>مدين (دين)</th><th>دائن (سداد)</th></tr></thead><tbody>
+        ${rows.length === 0 ? '<tr><td colspan="6" class="empty-state">لا توجد حركات في هذه الفترة.</td></tr>' : rows.map(r => `
+          <tr><td>${escapeHtml(r.date)}</td><td><span class="badge ${r.type === 'دين' ? 'badge-unpaid' : 'badge-paid'}">${r.type}</span></td><td><strong>${escapeHtml(r.customer)}</strong></td><td>${escapeHtml(r.desc)}</td><td>${r.debt ? escapeHtml(formatMoney(r.debt)) : '—'}</td><td style="color:var(--success);font-weight:700;">${r.payment ? escapeHtml(formatMoney(r.payment)) : '—'}</td></tr>
+        `).join('')}
+      </tbody></table></div>
+    `;
+  };
+
+  window.exportCSV = function() {
+    const lines = [['النوع', 'التاريخ', 'العميل', 'البيان/طريقة الدفع', 'المبلغ', 'تاريخ الاستحقاق', 'الحالة'].join(',')];
+    const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    state.debts.forEach(d => lines.push(['دين', d.date, getCustomerById(d.customerId)?.name || '', d.description, d.amount, d.dueDate || '', statusLabel(getDebtStatus(d)).text].map(csvCell).join(',')));
+    state.payments.forEach(p => lines.push(['سداد', p.date, getCustomerById(p.customerId)?.name || '', `${p.method} ${p.note || ''}`.trim(), p.amount, '', 'مكتمل'].map(csvCell).join(',')));
+    downloadBlob(new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), `تقرير_عمر_كبيح_${todayStr()}.csv`);
+    showToast('تم تصدير ملف CSV بنجاح.');
+  };
+
+  window.saveSettings = function(e) {
+    e.preventDefault();
+    const businessName = document.getElementById('settingBusinessName').value.trim();
+    const currency = document.getElementById('settingCurrency').value.trim();
+    if (!businessName || !currency) { showToast('يرجى إدخال اسم النشاط والعملة.', 'error'); return; }
+    state.settings = { businessName, currency };
+    saveState(); applySettingsToUI(); renderAll(); showToast('تم حفظ الإعدادات بنجاح.');
+  };
+
+  window.exportJSON = function() {
+    downloadBlob(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8;' }), `نسخة_احتياطية_عمر_كبيح_${todayStr()}.json`);
+    showToast('تم تنزيل النسخة الاحتياطية بنجاح.');
+  };
+
+  window.importJSON = function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!Array.isArray(parsed.customers) || !Array.isArray(parsed.debts) || !Array.isArray(parsed.payments)) throw new Error('invalid');
+        if (!confirm('سيتم استبدال البيانات الحالية بالنسخة الاحتياطية المختارة. هل تريد المتابعة؟')) return;
+        state = { settings: { ...defaultState.settings, ...(parsed.settings || {}) }, customers: parsed.customers, debts: parsed.debts, payments: parsed.payments };
+        saveState(); applySettingsToUI(); renderAll(); showToast('تمت استعادة النسخة الاحتياطية بنجاح.');
+      } catch (err) { showToast('فشل قراءة ملف النسخة الاحتياطية.', 'error'); }
+      finally { event.target.value = ''; }
+    };
+    reader.readAsText(file, 'utf-8');
+  };
+
+  window.loadSampleData = function() {
+    if (!confirm('سيتم إضافة بيانات تجريبية إلى الدفتر للمعاينة. هل تريد المتابعة؟')) return;
+    const c1 = uid(), c2 = uid(), c3 = uid(), d1 = uid(), d2 = uid(), d3 = uid(), t = todayStr();
+    state.customers.push(
+      { id: c1, name: 'أحمد محمد الحميري', phone: '777123456', address: 'صنعاء - حدة', notes: 'عميل دائم', createdAt: new Date().toISOString() },
+      { id: c2, name: 'صالح علي الوجيه', phone: '771987654', address: 'صنعاء - التحرير', notes: '', createdAt: new Date().toISOString() },
+      { id: c3, name: 'خالد عبدالله المقطري', phone: '733456789', address: 'صنعاء - شارع تعز', notes: 'يفضل السداد الأسبوعي', createdAt: new Date().toISOString() }
+    );
+    state.debts.push(
+      { id: d1, customerId: c1, date: t, dueDate: '2026-12-31', amount: 25000, description: 'حزمة قات أرحبي ممتاز', createdAt: new Date().toISOString() },
+      { id: d2, customerId: c2, date: '2026-12-10', dueDate: '2026-12-20', amount: 18000, description: 'قات صوطي درجة أولى', createdAt: new Date().toISOString() },
+      { id: d3, customerId: c3, date: t, dueDate: '', amount: 12000, description: 'قات همداني فاخر', createdAt: new Date().toISOString() }
+    );
+    state.payments.push(
+      { id: uid(), customerId: c1, debtId: d1, date: t, method: 'نقدًا', amount: 10000, note: 'دفعة أولى', createdAt: new Date().toISOString() },
+      { id: uid(), customerId: c3, debtId: d3, date: t, method: 'محفظة إلكترونية', amount: 12000, note: 'سداد كامل', createdAt: new Date().toISOString() }
+    );
+    saveState(); renderAll(); showToast('تم تحميل البيانات التجريبية بنجاح.');
+  };
+
+  window.clearAllData = function() {
+    if (!confirm('تحذير: سيتم مسح جميع العملاء والديون والسدادات نهائيًا! هل أنت متأكد؟')) return;
+    if (!confirm('تأكيد أخير: مسح الكل؟')) return;
+    state = { settings: { ...state.settings }, customers: [], debts: [], payments: [] };
+    saveState(); renderAll(); showToast('تم مسح جميع البيانات.', 'info');
+  };
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderCustomers();
+    renderDebts();
+    renderPayments();
+    toggleReportFilters();
+    generateReport();
+  }
+
+  applySettingsToUI();
+  renderAll();
+})();
+</script>
+</body>
+</html>
